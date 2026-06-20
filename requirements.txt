@@ -1,0 +1,20 @@
+# Agent runtime
+strands-agents[litellm]
+strands-agents-tools
+
+# Model gateway (LiteLLM fronts both Groq and OpenAI)
+litellm
+
+# Sheets access
+gspread
+google-auth
+
+# In-memory SQL + dataframes
+duckdb
+pandas
+
+# Chat UI
+chainlit
+
+# Env loading
+python-dotenv

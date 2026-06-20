@@ -1,0 +1,21 @@
+# Python build artefacts
+venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+
+# Secrets — must never land in the image
+.env
+google_credentials.json
+*credentials*.json
+
+# Local tooling / VCS / other platforms
+.git/
+.gitignore
+.vercel/
+.files/
+*.log
+
+# Docs not needed at runtime (chainlit.md stays — it's the welcome screen)
+HOSTING.md

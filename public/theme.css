@@ -1,0 +1,151 @@
+/* ================================================================== */
+/*  Lumen UI theme                                                     */
+/*  1) the glowing "status" text while the agent works                 */
+/*  2) the voice-input mic button + recording overlay                 */
+/* ================================================================== */
+
+:root {
+  --vin-accent: #e11d48; /* rose — used for recording + the waveform */
+}
+
+/* ---- 1. Working-status shimmer ----------------------------------- */
+.status-glow {
+  background: linear-gradient(
+    90deg,
+    rgba(140, 140, 150, 0.55) 0%,
+    rgba(140, 140, 150, 0.55) 35%,
+    rgba(255, 255, 255, 0.95) 50%,
+    rgba(140, 140, 150, 0.55) 65%,
+    rgba(140, 140, 150, 0.55) 100%
+  );
+  background-size: 200% 100%;
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+
+  font-weight: 500;
+  animation: status-glow-sweep 1.5s linear infinite;
+}
+
+@keyframes status-glow-sweep {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ---- 2. Voice input: mic button ---------------------------------- */
+.vin-mic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin: 0 2px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+.vin-mic:hover {
+  opacity: 1;
+  background: rgba(140, 140, 150, 0.15);
+}
+
+.vin-mic.vin-mic--float {
+  position: absolute;
+  right: 48px;
+  bottom: 10px;
+  z-index: 5;
+}
+
+/* While recording: tint it and let it breathe. */
+.vin-mic.vin-mic--rec {
+  color: var(--vin-accent);
+  opacity: 1;
+  animation: vin-pulse 1.2s ease-in-out infinite;
+}
+@keyframes vin-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.5); }
+  50%      { box-shadow: 0 0 0 6px rgba(225, 29, 72, 0); }
+}
+
+.vin-mic.vin-mic--busy {
+  opacity: 1;
+  cursor: default;
+}
+
+/* Spinner shown during transcription. */
+.vin-spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(140, 140, 150, 0.4);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: vin-spin 0.7s linear infinite;
+}
+@keyframes vin-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---- 2b. Recording overlay (live waveform) ----------------------- */
+.vin-bar {
+  position: fixed;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(30, 30, 35, 0.92);
+  color: #f5f5f7;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(6px);
+}
+
+.vin-bar .vin-wave {
+  flex: 1;
+  height: 40px;
+  min-width: 120px;
+}
+
+.vin-bar .vin-timer {
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  opacity: 0.85;
+  min-width: 34px;
+  text-align: center;
+}
+
+.vin-bar .vin-stop {
+  border: none;
+  border-radius: 8px;
+  padding: 6px 14px;
+  background: var(--vin-accent);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.vin-bar .vin-stop:hover {
+  filter: brightness(1.08);
+}
+
+.vin-bar .vin-cancel {
+  border: none;
+  background: transparent;
+  color: #f5f5f7;
+  font-size: 15px;
+  line-height: 1;
+  opacity: 0.6;
+  cursor: pointer;
+  padding: 4px;
+}
+.vin-bar .vin-cancel:hover {
+  opacity: 1;
+}

@@ -1,0 +1,18 @@
+# Secrets — keep these out of git
+.env
+*.json
+
+# Python
+.venv/
+venv/
+__pycache__/
+
+# Chainlit: config.toml + chainlit.md are tracked; ignore generated bits
+.chainlit/translations/
+.files/
+
+# Editor / tooling / other platforms
+.claude/
+.vite/
+.understand-anything
+.vercel
